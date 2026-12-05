@@ -1,0 +1,470 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgres"
+  url      = env("DATABASE_URL")
+}
+
+model Outreach {
+  id        String   @id @default(cuid())
+  email     String?  @unique
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id                String            @id @default(cuid())
+  email             String?           @unique
+  createdAt         DateTime          @default(now())
+  imageUrl          String?
+  updatedAt         DateTime          @updatedAt
+  firstName         String?
+  lastName          String?
+  phoneNumber       String?
+  password          String?
+  userId            String?           @unique
+  hasOnboarded      Boolean           @default(false)
+  lastActiveAt      DateTime?
+  totalStudyMinutes Int               @default(0)
+  clerkUserId       String?           @unique
+  fullName          String?
+  period            String?
+  plan              String?
+  paystackCustomerId String?
+  subscriptionCode  String?
+  subscriptionToken String?
+  allExam           AllExam[]
+  devices           Device[]
+  exams             Exam[]
+  examResult        ExamResult[]
+  examSession       ExamSession[]
+  leadersBoard      Leaderboard[]
+  progress          Progress[]
+  sessions          Session[]
+  studyPlans        StudyPlan[]
+  topicCompletion   TopicCompletion[]
+  topicsCompleted   TopicsCompleted[]
+  subjects          Subject[]         @relation("SubjectToUser")
+}
+
+model Affiliate {
+  id             String        @id @default(cuid())
+  email          String?       @unique
+  firstName      String?
+  lastName       String?
+  phoneNumber    String?
+  acctNo         String?
+  bankName       String?
+  couponCode     String?
+  couponExpired  Boolean       @default(false)
+  createdAt      DateTime      @default(now())
+  acctBalance    Float?
+  sales          Int?
+  acctName       String?
+  password       String?
+  subaccountCode String?
+  pendingAmount  Float?
+  transactions   Transaction[]
+}
+
+model Transaction {
+  id            String          @id @default(cuid())
+  email         String?
+  transactionId String?
+  type          transactionType
+  isPending     Boolean         @default(true)
+  referenceId   String?
+  createdAt     DateTime        @default(now())
+  customerName  String?
+  productName   String?
+  amount        Float?
+  hasPaid       Boolean         @default(false)
+  devices       Device[]
+  affiliate     Affiliate?      @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  userId       String
+  refreshHash  String
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  userAgent    String?
+  ip           String?
+  hasOnboarded Boolean  @default(false)
+  activityLogs Json?
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Device {
+  id            String       @id @default(cuid())
+  fingerprint   String
+  name          String?
+  lastIp        String?
+  lastActive    DateTime     @default(now())
+  isActive      Boolean      @default(true)
+  userId        String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  transactionId String?
+  transaction   Transaction? @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  user          User?        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, fingerprint])
+  @@index([fingerprint])
+}
+
+model Exam {
+  id            String        @id @default(cuid())
+  title         String
+  class         String?
+  timeLimit     Int
+  startTime     DateTime?
+  endTime       DateTime?
+  isPublished   Boolean       @default(true)
+  createdAt     DateTime      @default(now())
+  subjectId     String?       @default(uuid())
+  topicId       String?       @unique
+  completedAt   DateTime?
+  timeTaken     Int?
+  userId        String?
+  isCompleted   Boolean       @default(false)
+  type          ExamType      @default(STANDARD)
+  totalQuestion Int           @default(40)
+  score         Int           @default(0)
+  answerPicked  Json?
+  subject       Subject?      @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topic         Topic?        @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  user          User?         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  results       ExamResult[]
+  sessions      ExamSession[]
+  questions     Question[]
+}
+
+model AllExam {
+  id         String @id @default(cuid())
+  examsId    Json?
+  totalScore Int?
+  userId     String
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Question {
+  id            String          @id @default(cuid())
+  examId        String?
+  text          String
+  options       Json
+  correctAnswer Int
+  instruction   String          @default("")
+  explanation   String          @default("")
+  fastestSolve  String?
+  topicId       String?
+  type          ExamType        @default(STANDARD)
+  difficulty    DifficultyLevel @default(Easy)
+  html          String?
+  year          DateTime?       @db.Date
+  subjectName   String?
+  tip           String?
+  subTopic      String?
+  topicName     String?
+  board         Board           @default(JAMB)
+  exam          Exam?           @relation(fields: [examId], references: [id], onDelete: Cascade)
+  topic         Topic?          @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  studentAnswer StudentAnswer[]
+}
+
+model ExamResult {
+  id             String   @id @default(cuid())
+  examId         String
+  studentId      String?
+  score          Int
+  studentClass   String
+  totalQuestions Int
+  dateTaken      DateTime @default(now())
+  timeTaken      Int
+  answer         Json
+  userId         String?
+  exam           Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+  students       Student? @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  user           User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model StudentAnswer {
+  id             String   @id @default(cuid())
+  selectedAnswer Int
+  questionId     String
+  question       Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+}
+
+model Student {
+  id           String        @id @default(cuid())
+  firstName    String
+  lastName     String
+  class        String
+  pinHash      String
+  regNumber    String        @unique
+  result       ExamResult[]
+  examSessions ExamSession[]
+}
+
+model Teacher {
+  id        String @id @default(cuid())
+  firstName String
+  lastName  String
+  class     String
+  subjects  Json
+  pinHash   String
+}
+
+model Admin {
+  id           String @id @default(cuid())
+  firstName    String
+  lastName     String
+  email        String @unique
+  passwordHash String
+  phoneNumber  String @unique
+}
+
+model Info {
+  id         String @id @default(cuid())
+  schoolName String
+  passkey    String
+  secretKey  String
+}
+
+model ExamSession {
+  id          String    @id @default(cuid())
+  studentId   String?
+  examId      String
+  deviceId    String
+  startedAt   DateTime  @default(now())
+  expiresAt   DateTime
+  completedAt DateTime?
+  score       Int?
+  timeTaken   Int?
+  userId      String?
+  isComplete  Boolean?
+  exam        Exam      @relation(fields: [examId], references: [id], onDelete: Cascade)
+  student     Student?  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  user        User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, examId])
+}
+
+model Subject {
+  id              String            @id @default(uuid())
+  name            String
+  code            String            @unique
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  exams           Exam[]
+  progress        Progress[]
+  studyPlans      StudyPlan[]
+  syllabi         Syllabus[]
+  topicsCompleted TopicsCompleted[]
+  users           User[]            @relation("SubjectToUser")
+}
+
+model Syllabus {
+  id          String      @id @default(uuid())
+  title       String
+  description String?
+  order       Int?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  subjectId   String      @default(uuid())
+  studyPlans  StudyPlan[]
+  subject     Subject     @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topics      Topic[]
+}
+
+model Topic {
+  id              String            @id @default(cuid())
+  title           String
+  content         String
+  order           Int?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  explanation     String
+  memoryTrick     String
+  syllabusId      String
+  exam            Exam?
+  noteContent     NoteContent[]
+  questions       Question[]
+  studyPlanItems  StudyPlanItem[]
+  subtopics       Subtopic[]
+  syllabus        Syllabus          @relation(fields: [syllabusId], references: [id], onDelete: Cascade)
+  topicCompletion TopicCompletion[]
+  topicsCompleted TopicsCompleted[]
+}
+
+model Subtopic {
+  id          String           @id @default(cuid())
+  title       String
+  order       Int?
+  content     String
+  summary     String           @default("")
+  keyTerms    Json
+  examTips    String           @default("")
+  memoryTrick String           @default("")
+  html        String?
+  topicId     String
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  subContent  NoteSubContent[]
+  topic       Topic            @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@index([topicId])
+}
+
+model Progress {
+  id           String   @id @default(cuid())
+  userId       String
+  subjectId    String
+  progress     Int
+  lastAccessed DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  subject      Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model TopicCompletion {
+  id            String    @id @default(cuid())
+  userId        String
+  topicId       String
+  completed     Boolean   @default(false)
+  dateCompleted DateTime?
+  topic         Topic     @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, topicId])
+}
+
+model Leaderboard {
+  id        String   @id @default(cuid())
+  userId    String
+  points    Int
+  rank      Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model StudyPlan {
+  id         String          @id @default(cuid())
+  title      String
+  startDate  DateTime
+  endDate    DateTime
+  subjectId  String
+  syllabusId String
+  userId     String
+  color      String          @default("#3B82F6")
+  completed  Boolean         @default(false)
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  subject    Subject         @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  syllabus   Syllabus        @relation(fields: [syllabusId], references: [id], onDelete: Cascade)
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items      StudyPlanItem[]
+}
+
+model StudyPlanItem {
+  id          String    @id @default(cuid())
+  topicId     String
+  studyPlanId String
+  date        DateTime
+  completed   Boolean   @default(false)
+  notes       String?
+  duration    Int?
+  order       Int
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  studyPlan   StudyPlan @relation(fields: [studyPlanId], references: [id], onDelete: Cascade)
+  topic       Topic     @relation(fields: [topicId], references: [id], onDelete: Cascade)
+}
+
+model NoteContent {
+  id           String           @id @default(cuid())
+  content      String
+  summary      String           @default("")
+  keyTerms     Json
+  examTips     String           @default("")
+  memoryTrick  String           @default("")
+  html         String?
+  topicId      String
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  calculations Json?
+  topic        Topic            @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  subContent   NoteSubContent[]
+}
+
+model NoteSubContent {
+  id            String      @id @default(cuid())
+  order         Int?
+  content       String
+  summary       String      @default("")
+  keyTerms      Json
+  examTips      String      @default("")
+  memoryTrick   String      @default("")
+  html          String?
+  type          String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  noteContentId String
+  subtopicId    String?
+  calculations  Json?
+  noteContent   NoteContent @relation(fields: [noteContentId], references: [id], onDelete: Cascade)
+  topic         Subtopic?   @relation(fields: [subtopicId], references: [id], onDelete: Cascade)
+}
+
+model TopicsCompleted {
+  id         String   @id
+  topicId    String?
+  userId     String?
+  subjectId  String?
+  isComplete Boolean  @default(false)
+  lastViewed DateTime @default(now())
+  subject    Subject? @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topic      Topic?   @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  user       User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum ContentType {
+  KEYCONCEPT
+  PARAGRAPH
+  VISUAL
+  QUIZ
+  HEADING
+  LIST
+}
+
+enum ExamType {
+  STANDARD
+  AI_PREDICTED
+  SIMULATION
+  KNOWLEDGE
+  SPEED
+}
+
+enum DifficultyLevel {
+  Easy
+  Medium
+  Hard
+}
+
+enum transactionType {
+  Withdraw
+  Subscribe
+}
+
+enum Board {
+  JAMB
+  WAEC
+  NECO
+  GCE
+  POST_UTME
+}

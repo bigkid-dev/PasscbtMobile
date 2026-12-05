@@ -1,0 +1,24 @@
+npx prisma generate --schema=./prisma/schema.prisma
+
+docker run --name simple-pg \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_DB=postgres \
+  -p 5433:5432 \
+  -d postgres:16
+
+
+ docker start cbt-db
+
+
+On the server:
+
+ npm run build
+
+ npm run start (with -H 0.0.0.0)
+
+ Server has static LAN IP (e.g. 192.168.1.50)
+
+ Firewall allows port 3000 or 80
+
+ You can open http://192.168.1.50:3000 from another PC

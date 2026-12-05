@@ -1,0 +1,106 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "Abstract network of lines and dots on a dark background.",
+      "imageUrl": "https://images.unsplash.com/photo-1738082956233-b8f1803411d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhYnN0cmFjdCUyMG5ldHdvcmt8ZW58MHx8fHwxNzYzMzI1NDMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract network"
+    },
+    {
+      "id": "intro-image",
+      "description": "Team collaborating in a modern office.",
+      "imageUrl": "https://i.ibb.co/vCByzDg/BYD-Creatives-4.jpg",
+      "imageHint": "team collaboration"
+    },
+    {
+      "id": "portfolio-1",
+      "description": "Screenshot of a modern web application dashboard.",
+      "imageUrl": "https://images.unsplash.com/photo-1665470909939-959569b20021?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3ZWIlMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzYzMzIxODM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "web dashboard"
+    },
+    {
+      "id": "portfolio-2",
+      "description": "A mobile application interface for a social media app.",
+      "imageUrl": "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb2JpbGUlMjBhcHB8ZW58MHx8fHwxNzYzMzQ4MTEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mobile app"
+    },
+    {
+      "id": "portfolio-3",
+      "description": "E-commerce website design on a laptop screen.",
+      "imageUrl": "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxlY29tbWVyY2UlMjB3ZWJzaXRlfGVufDB8fHx8MTc2MzI3ODU1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ecommerce website"
+    },
+    {
+      "id": "portfolio-4",
+      "description": "A branding project showcasing a logo and color palette.",
+      "imageUrl": "https://images.unsplash.com/photo-1548094990-c16ca90f1f0d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxicmFuZGluZyUyMGRlc2lnbnxlbnwwfHx8fDE3NjMzNTcxNTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "branding design"
+    },
+    {
+      "id": "portfolio-5",
+      "description": "Promotional video still.",
+      "imageUrl": "https://images.unsplash.com/photo-1579543401509-594bf0e610e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwcm9tbyUyMHZpZGVvfGVufDB8fHx8MTc2MzM1ODI0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "promo video"
+    },
+    {
+      "id": "portfolio-6",
+      "description": "Social media graphics kit.",
+      "imageUrl": "https://images.unsplash.com/photo-1547621008-d6d6d2e28e81?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzb2NpYWwlMjBtZWRpYSUyMGRlc2lnbnxlbnwwfHx8fDE3NjMzMDU3MDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "social media design"
+    },
+    {
+      "id": "portfolio-7",
+      "description": "Real estate web portal design.",
+      "imageUrl": "https://images.unsplash.com/photo-1589874363122-d56365df0b68?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxyZWFsJTIwZXN0YXRlJTIwd2Vic2l0ZXxlbnwwfHx8fDE3NjMzNTgyNDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "real estate website"
+    },
+    {
+      "id": "portfolio-8",
+      "description": "Ad for a fitness application.",
+      "imageUrl": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmaXRuZXNzJTIwYXBwfGVufDB8fHx8MTc2MzM1MDgzNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fitness app"
+    },
+    {
+      "id": "testimonial-1",
+      "description": "Profile picture of Sofia Ogogo",
+      "imageUrl": "https://i.ibb.co/JjhXKqK/BYD-Creatives-1.jpg",
+      "imageHint": "person"
+    },
+    {
+      "id": "testimonial-2",
+      "description": "Profile picture of Babatunde Adeyemo",
+      "imageUrl": "https://i.ibb.co/dsL8kJP/BYD-Creatives-3.jpg",
+      "imageHint": "person"
+    },
+    {
+      "id": "testimonial-3",
+      "description": "Profile picture of Rita Ijeoma",
+      "imageUrl": "https://i.ibb.co/CcGgQtc/BYD-Creatives-2.jpg",
+      "imageHint": "person"
+    },
+    {
+      "id": "service-graphics",
+      "description": "A designer's desk with branding materials.",
+      "imageUrl": "/img/graphics-cover.png",
+      "imageHint": "graphic design"
+    },
+    {
+      "id": "service-web",
+      "description": "Laptop showing web development code.",
+      "imageUrl": "/img/website-cover.png",
+      "imageHint": "web development"
+    },
+    {
+      "id": "service-video",
+      "description": "Video editing software on a monitor.",
+      "imageUrl": "https://images.unsplash.com/photo-1636971819476-aa41dc3db0d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx2aWRlbyUyMGVkaXRpbmd8ZW58MHx8fHwxNzYzMzYxMTcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "video editing"
+    },
+    {
+      "id": "service-social",
+      "description": "Smartphone displaying a social media feed.",
+      "imageUrl": "/img/SMM.png",
+      "imageHint": "social media"
+    }
+  ]
+}

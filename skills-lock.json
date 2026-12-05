@@ -1,0 +1,68 @@
+{
+  "version": 2,
+  "skills": {
+    "apple-design": {
+      "source": "s1gmamale1/apple-design-skills",
+      "commit": "8a3fbea8b561405e5719d682ebd1d14c952aecd7",
+      "sourceType": "github",
+      "skillPath": "skills/apple-design/SKILL.md",
+      "computedHash": "537469532f9000fc1f915a5954b2478a80fc6139e9ff4f7e9bf2c2a9b8946015"
+    },
+    "apple-design-backend": {
+      "source": "s1gmamale1/apple-design-skills",
+      "commit": "8a3fbea8b561405e5719d682ebd1d14c952aecd7",
+      "sourceType": "github",
+      "skillPath": "skills/apple-design-backend/SKILL.md",
+      "computedHash": "5beda48b2e906c9aad0eae3bebdc3a514289845b59c400fe0d214629bff767ba"
+    },
+    "apple-design-foundations": {
+      "source": "s1gmamale1/apple-design-skills",
+      "commit": "8a3fbea8b561405e5719d682ebd1d14c952aecd7",
+      "sourceType": "github",
+      "skillPath": "skills/apple-design-foundations/SKILL.md",
+      "computedHash": "d7da660eab2ed53308a6e62d6015611154c5b0dbd9aa58601583554f09a2c2eb"
+    },
+    "apple-design-interaction": {
+      "source": "s1gmamale1/apple-design-skills",
+      "commit": "8a3fbea8b561405e5719d682ebd1d14c952aecd7",
+      "sourceType": "github",
+      "skillPath": "skills/apple-design-interaction/SKILL.md",
+      "computedHash": "f3b18ae1218bd550a366431a5995705bfe2835a0e22179c64c8a42dee31f317e"
+    },
+    "apple-design-materials": {
+      "source": "s1gmamale1/apple-design-skills",
+      "commit": "8a3fbea8b561405e5719d682ebd1d14c952aecd7",
+      "sourceType": "github",
+      "skillPath": "skills/apple-design-materials/SKILL.md",
+      "computedHash": "d86ce6d863d3aa434afbaae80783bfb8181f2ffec9524b81e56ba170d4784bb6"
+    },
+    "apple-design-motion": {
+      "source": "s1gmamale1/apple-design-skills",
+      "commit": "8a3fbea8b561405e5719d682ebd1d14c952aecd7",
+      "sourceType": "github",
+      "skillPath": "skills/apple-design-motion/SKILL.md",
+      "computedHash": "fee5cc3e3706922e33f0217957e7da9a14ea143a168f7927c69fb92c79b02865"
+    },
+    "apple-design-os": {
+      "source": "s1gmamale1/apple-design-skills",
+      "commit": "8a3fbea8b561405e5719d682ebd1d14c952aecd7",
+      "sourceType": "github",
+      "skillPath": "skills/apple-design-os/SKILL.md",
+      "computedHash": "b4050b37c08dd0750f388ebe5f1438de8634e6c6325341ba1822bcf2d1fc1af3"
+    },
+    "apple-design-tactics": {
+      "source": "s1gmamale1/apple-design-skills",
+      "commit": "8a3fbea8b561405e5719d682ebd1d14c952aecd7",
+      "sourceType": "github",
+      "skillPath": "skills/apple-design-tactics/SKILL.md",
+      "computedHash": "8e6d58cd91342197ba277071800d72dc247b9fdb173c29ef2cf7cef7aadca978"
+    },
+    "apple-design-web": {
+      "source": "s1gmamale1/apple-design-skills",
+      "commit": "8a3fbea8b561405e5719d682ebd1d14c952aecd7",
+      "sourceType": "github",
+      "skillPath": "skills/apple-design-web/SKILL.md",
+      "computedHash": "b9983e1ac2593a2222937c8ae18e2a6b78f7e5036bb8a55cdb11eaef94eb9e8b"
+    }
+  }
+}
